@@ -53,6 +53,9 @@ public class VenteController implements HttpHandler {
                     envoyerTexte(echange, 405, "Méthode non permise");
                     break;
             }
+
+
+
         } catch (ValidationException | NumberFormatException | DateTimeParseException | JsonProcessingException e) {
             envoyerTexte(echange, 400, "Requête invalide : " + e.getMessage());
         } catch (NotFoundException e) {
