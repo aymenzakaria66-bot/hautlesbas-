@@ -1,4 +1,4 @@
-package ca.hautlesbas.model;
+package ca.hautlesbas.donnees.modeles;
 
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 

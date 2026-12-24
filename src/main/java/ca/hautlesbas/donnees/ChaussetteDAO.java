@@ -1,16 +1,16 @@
-package ca.hautlesbas.repository;
+package ca.hautlesbas.donnees;
 
-import ca.hautlesbas.model.Chaussette;
+import ca.hautlesbas.donnees.modeles.Chaussette;
 import javax.sql.DataSource;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ChaussetteRepository {
+public class ChaussetteDAO {
 
     private final DataSource dataSource;
 
-    public ChaussetteRepository(DataSource dataSource) {
+    public ChaussetteDAO(DataSource dataSource) {
         this.dataSource = dataSource;
     }
 

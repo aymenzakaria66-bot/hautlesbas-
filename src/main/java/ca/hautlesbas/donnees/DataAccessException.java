@@ -1,4 +1,4 @@
-package ca.hautlesbas.exception;
+package ca.hautlesbas.donnees;
 
 public class DataAccessException extends RuntimeException {
     public DataAccessException(String message) {

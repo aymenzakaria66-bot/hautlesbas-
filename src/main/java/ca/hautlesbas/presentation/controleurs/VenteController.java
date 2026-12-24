@@ -1,10 +1,10 @@
 package ca.hautlesbas.presentation.controleurs;
 
-import ca.hautlesbas.exception.ConflictException;
-import ca.hautlesbas.exception.NotFoundException;
-import ca.hautlesbas.exception.ValidationException;
-import ca.hautlesbas.model.Vente;
-import ca.hautlesbas.service.VenteService;
+import ca.hautlesbas.donnees.modeles.Vente;
+import ca.hautlesbas.metier.VenteService;
+import ca.hautlesbas.metier.exceptions.ConflictException;
+import ca.hautlesbas.metier.exceptions.NotFoundException;
+import ca.hautlesbas.metier.exceptions.ValidationException;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.sun.net.httpserver.HttpExchange;

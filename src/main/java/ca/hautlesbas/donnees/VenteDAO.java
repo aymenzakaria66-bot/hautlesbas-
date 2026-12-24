@@ -1,7 +1,7 @@
-package ca.hautlesbas.repository;
+package ca.hautlesbas.donnees;
 
-import ca.hautlesbas.model.Chaussette;
-import ca.hautlesbas.model.Vente;
+import ca.hautlesbas.donnees.modeles.Chaussette;
+import ca.hautlesbas.donnees.modeles.Vente;
 import javax.sql.DataSource;
 import java.sql.*;
 import java.time.LocalDate;
@@ -10,11 +10,11 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 
-public class VenteRepository {
+public class VenteDAO {
 
     private final DataSource dataSource;
 
-    public VenteRepository(DataSource dataSource) {
+    public VenteDAO(DataSource dataSource) {
         this.dataSource = dataSource;
     }
 

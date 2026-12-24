@@ -1,11 +1,11 @@
-package ca.hautlesbas.config;
+package ca.hautlesbas.donnees;
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-public class Database {
+public class BaseDeDonneesUtil {
     public static HikariDataSource creerDataSource() {
         HikariConfig config = new HikariConfig();
         config.setJdbcUrl("jdbc:h2:./data/hautlesbas");
@@ -40,4 +40,3 @@ public class Database {
         }
     }
 }
-

@@ -1,12 +1,12 @@
-package ca.hautlesbas.service;
+package ca.hautlesbas.metier;
 
-import ca.hautlesbas.exception.ConflictException;
-import ca.hautlesbas.exception.NotFoundException;
-import ca.hautlesbas.exception.ValidationException;
-import ca.hautlesbas.model.Chaussette;
-import ca.hautlesbas.model.Vente;
-import ca.hautlesbas.repository.ChaussetteRepository;
-import ca.hautlesbas.repository.VenteRepository;
+import ca.hautlesbas.donnees.ChaussetteDAO;
+import ca.hautlesbas.donnees.VenteDAO;
+import ca.hautlesbas.donnees.modeles.Chaussette;
+import ca.hautlesbas.donnees.modeles.Vente;
+import ca.hautlesbas.metier.exceptions.ConflictException;
+import ca.hautlesbas.metier.exceptions.NotFoundException;
+import ca.hautlesbas.metier.exceptions.ValidationException;
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.List;
@@ -14,10 +14,10 @@ import java.util.Set;
 
 public class VenteService {
 
-    private final VenteRepository venteRepository;
-    private final ChaussetteRepository chaussetteRepository;
+    private final VenteDAO venteRepository;
+    private final ChaussetteDAO chaussetteRepository;
 
-    public VenteService(VenteRepository venteRepository, ChaussetteRepository chaussetteRepository) {
+    public VenteService(VenteDAO venteRepository, ChaussetteDAO chaussetteRepository) {
         this.venteRepository = venteRepository;
         this.chaussetteRepository = chaussetteRepository;
     }

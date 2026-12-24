@@ -1,12 +1,12 @@
 package ca.hautlesbas.presentation;
 
-import ca.hautlesbas.config.Database;
+import ca.hautlesbas.donnees.BaseDeDonneesUtil;
+import ca.hautlesbas.donnees.ChaussetteDAO;
+import ca.hautlesbas.donnees.VenteDAO;
+import ca.hautlesbas.metier.ChaussetteService;
+import ca.hautlesbas.metier.VenteService;
 import ca.hautlesbas.presentation.controleurs.ChaussetteController;
 import ca.hautlesbas.presentation.controleurs.VenteController;
-import ca.hautlesbas.repository.ChaussetteRepository;
-import ca.hautlesbas.repository.VenteRepository;
-import ca.hautlesbas.service.ChaussetteService;
-import ca.hautlesbas.service.VenteService;
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
@@ -19,16 +19,16 @@ import java.net.InetSocketAddress;
 public class App {
 
     public static void main(String[] args) throws IOException {
-        HikariDataSource dataSource = Database.creerDataSource();
-        Database.initialiserSchema(dataSource);
+        HikariDataSource dataSource = BaseDeDonneesUtil.creerDataSource();
+        BaseDeDonneesUtil.initialiserSchema(dataSource);
 
         ObjectMapper mapper = new ObjectMapper();
         mapper.registerModule(new JavaTimeModule());
         mapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
         mapper.disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES);
 
-        ChaussetteRepository chaussetteRepository = new ChaussetteRepository(dataSource);
-        VenteRepository venteRepository = new VenteRepository(dataSource);
+        ChaussetteDAO chaussetteRepository = new ChaussetteDAO(dataSource);
+        VenteDAO venteRepository = new VenteDAO(dataSource);
 
         ChaussetteService chaussetteService = new ChaussetteService(chaussetteRepository);
         VenteService venteService = new VenteService(venteRepository, chaussetteRepository);

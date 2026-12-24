@@ -1,18 +1,18 @@
-package ca.hautlesbas.service;
+package ca.hautlesbas.metier;
 
-import ca.hautlesbas.exception.ConflictException;
-import ca.hautlesbas.exception.NotFoundException;
-import ca.hautlesbas.exception.ValidationException;
-import ca.hautlesbas.model.Chaussette;
-import ca.hautlesbas.repository.ChaussetteRepository;
+import ca.hautlesbas.donnees.ChaussetteDAO;
+import ca.hautlesbas.donnees.modeles.Chaussette;
+import ca.hautlesbas.metier.exceptions.ConflictException;
+import ca.hautlesbas.metier.exceptions.NotFoundException;
+import ca.hautlesbas.metier.exceptions.ValidationException;
 import java.sql.SQLException;
 import java.util.List;
 
 public class ChaussetteService {
 
-    private final ChaussetteRepository chaussetteRepository;
+    private final ChaussetteDAO chaussetteRepository;
 
-    public ChaussetteService(ChaussetteRepository chaussetteRepository) {
+    public ChaussetteService(ChaussetteDAO chaussetteRepository) {
         this.chaussetteRepository = chaussetteRepository;
     }
 

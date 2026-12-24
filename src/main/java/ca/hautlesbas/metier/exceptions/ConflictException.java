@@ -1,4 +1,4 @@
-package ca.hautlesbas.exception;
+package ca.hautlesbas.metier.exceptions;
 
 public class ConflictException extends RuntimeException {
     public ConflictException(String message) {
