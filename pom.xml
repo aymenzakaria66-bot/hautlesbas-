@@ -54,7 +54,7 @@
                 <artifactId>exec-maven-plugin</artifactId>
                 <version>3.5.0</version>
                 <configuration>
-                    <mainClass>ca.hautlesbas.Main</mainClass>
+                    <mainClass>ca.hautlesbas.presentation.App</mainClass>
                 </configuration>
             </plugin>
         </plugins>

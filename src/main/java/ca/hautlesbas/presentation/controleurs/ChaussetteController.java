@@ -1,10 +1,10 @@
-package ca.hautlesbas.controller;
+package ca.hautlesbas.presentation.controleurs;
 
 import ca.hautlesbas.exception.ConflictException;
 import ca.hautlesbas.exception.NotFoundException;
 import ca.hautlesbas.exception.ValidationException;
-import ca.hautlesbas.model.Vente;
-import ca.hautlesbas.service.VenteService;
+import ca.hautlesbas.model.Chaussette;
+import ca.hautlesbas.service.ChaussetteService;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.sun.net.httpserver.HttpExchange;
@@ -13,17 +13,15 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
-import java.time.LocalDate;
-import java.time.format.DateTimeParseException;
 import java.util.List;
 
-public class VenteController implements HttpHandler {
+public class ChaussetteController implements HttpHandler {
 
-    private final VenteService venteService;
+    private final ChaussetteService chaussetteService;
     private final ObjectMapper mapper;
 
-    public VenteController(VenteService venteService, ObjectMapper mapper) {
-        this.venteService = venteService;
+    public ChaussetteController(ChaussetteService chaussetteService, ObjectMapper mapper) {
+        this.chaussetteService = chaussetteService;
         this.mapper = mapper;
     }
 
@@ -33,80 +31,82 @@ public class VenteController implements HttpHandler {
         try {
             switch (typeRequete) {
                 case "GET":
-                    String filtre = echange.getRequestURI().getQuery();
-                    if (filtre != null && filtre.contains("from=")) {
-                        rechercherVentes(echange, filtre);
-                    } else {
-                        listerVentes(echange);
-                    }
+                    listerChaussettes(echange);
                     break;
                 case "POST":
-                    creerVente(echange);
+                    ajouterChaussette(echange);
                     break;
-                case "PATCH":
-                    ajouterChaussettes(echange);
+                case "PUT":
+                    modifierChaussette(echange);
                     break;
                 case "DELETE":
-                    annulerVente(echange);
+                    supprimerChaussette(echange);
                     break;
                 default:
-                    envoyerTexte(echange, 405, "Méthode non permise");
+                    envoyerTexte(echange, 405, "la methode est pas permise");
                     break;
             }
-
-
-
-        } catch (ValidationException | NumberFormatException | DateTimeParseException | JsonProcessingException e) {
-            envoyerTexte(echange, 400, "Requête invalide : " + e.getMessage());
+        } catch (ValidationException | NumberFormatException | JsonProcessingException e) {
+            envoyerTexte(echange, 400, "requête invalide : " + e.getMessage());
         } catch (NotFoundException e) {
             envoyerTexte(echange, 404, e.getMessage());
         } catch (ConflictException e) {
             envoyerTexte(echange, 409, e.getMessage());
         } catch (Exception e) {
             e.printStackTrace();
-            envoyerTexte(echange, 500, "Erreur du serveur");
+            envoyerTexte(echange, 500, "erreur du serveur");
         }
     }
 
-    private void creerVente(HttpExchange echange) throws Exception {
+    private void ajouterChaussette(HttpExchange echange) throws Exception {
         InputStreamReader lecteur = new InputStreamReader(echange.getRequestBody(), StandardCharsets.UTF_8);
-        Vente vente = mapper.readValue(lecteur, Vente.class);
+        Chaussette chaussette = mapper.readValue(lecteur, Chaussette.class);
 
-        Vente venteCreee = venteService.creer(vente);
-        envoyerJson(echange, 201, venteCreee);
+        Chaussette chaussetteAjoutee = chaussetteService.ajouter(chaussette);
+        envoyerJson(echange, 201, chaussetteAjoutee);
     }
 
-    private void ajouterChaussettes(HttpExchange echange) throws Exception {
+    private void modifierChaussette(HttpExchange echange) throws Exception {
         int id = lireId(echange);
         InputStreamReader lecteur = new InputStreamReader(echange.getRequestBody(), StandardCharsets.UTF_8);
-        Vente demande = mapper.readValue(lecteur, Vente.class);
+        Chaussette chaussette = mapper.readValue(lecteur, Chaussette.class);
 
-        Vente venteModifiee = venteService.ajouterChaussettes(id, demande);
-        envoyerJson(echange, 200, venteModifiee);
+        Chaussette chaussetteModifiee = chaussetteService.modifier(id, chaussette);
+        envoyerJson(echange, 200, chaussetteModifiee);
     }
 
-    private void annulerVente(HttpExchange echange) throws Exception {
+    private void supprimerChaussette(HttpExchange echange) throws Exception {
         int id = lireId(echange);
-        venteService.annuler(id);
-
-
+        chaussetteService.supprimer(id);
 
         echange.sendResponseHeaders(200, -1);
         echange.close();
     }
 
-    private void listerVentes(HttpExchange echange) throws Exception {
-        List<Vente> ventes = venteService.lister();
-        envoyerJson(echange, 200, ventes);
-    }
+    private void listerChaussettes(HttpExchange echange) throws Exception {
+        String couleur = null;
 
-    private void rechercherVentes(HttpExchange echange, String filtre) throws Exception {
-        String[] parametres = filtre.split("&");
-        LocalDate debut = LocalDate.parse(parametres[0].split("=")[1]);
-        LocalDate fin = LocalDate.parse(parametres[1].split("=")[1]);
 
-        List<Vente> ventes = venteService.rechercherEntre(debut, fin);
-        envoyerJson(echange, 200, ventes);
+
+        String taille = null;
+
+        String filtre = echange.getRequestURI().getQuery();
+        if (filtre != null) {
+            for (String parametre : filtre.split("&")) {
+                String[] cleValeur = parametre.split("=");
+                if (cleValeur.length == 2 && cleValeur[0].equals("couleur")) {
+                    couleur = cleValeur[1];
+                }
+                if (cleValeur.length == 2 && cleValeur[0].equals("taille")) {
+                    taille = cleValeur[1];
+                }
+            }
+        }
+
+        List<Chaussette> chaussettes = chaussetteService.rechercher(couleur, taille);
+        envoyerJson(echange, 200, chaussettes);
+
+
     }
 
     private int lireId(HttpExchange echange) {
