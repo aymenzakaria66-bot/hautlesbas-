@@ -21,7 +21,7 @@ public class VenteDAO {
     public int ajouterVente(Vente vente) throws SQLException {
         String sql = "INSERT INTO vente (date_vente, client) VALUES (?, ?)";
         try (Connection connection = dataSource.getConnection();
-             PreparedStatement prestatement = connection.prepareStatement(sql)) {
+             PreparedStatement prestatement = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             prestatement.setDate(1, Date.valueOf(vente.getDate()));
             prestatement.setString(2, vente.getClient());
             prestatement.executeUpdate();
@@ -88,6 +88,9 @@ public class VenteDAO {
         try (Connection connection = dataSource.getConnection();
              PreparedStatement prestatement = connection.prepareStatement(sql)) {
             prestatement.setDate(1, Date.valueOf(debut));
+
+
+
             prestatement.setDate(2, Date.valueOf(fin));
             ResultSet resultat = prestatement.executeQuery();
             while (resultat.next()) {

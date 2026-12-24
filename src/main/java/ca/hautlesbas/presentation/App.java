@@ -24,21 +24,30 @@ public class App {
 
         ObjectMapper mapper = new ObjectMapper();
         mapper.registerModule(new JavaTimeModule());
+
         mapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
         mapper.disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES);
 
         ChaussetteDAO chaussetteRepository = new ChaussetteDAO(dataSource);
+
+
         VenteDAO venteRepository = new VenteDAO(dataSource);
 
         ChaussetteService chaussetteService = new ChaussetteService(chaussetteRepository);
+
+
         VenteService venteService = new VenteService(venteRepository, chaussetteRepository);
+
+
 
         ChaussetteController chaussetteController = new ChaussetteController(chaussetteService, mapper);
         VenteController venteController = new VenteController(venteService, mapper);
 
         HttpServer serveur = HttpServer.create(new InetSocketAddress(8000), 0);
-        serveur.createContext("/nchaussettes", chaussetteController);
-        serveur.createContext("/nventes", venteController);
+        serveur.createContext("/chaussettes", chaussetteController);
+
+
+        serveur.createContext("/ventes", venteController);
         serveur.setExecutor(null);
         serveur.start();
 

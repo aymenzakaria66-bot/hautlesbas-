@@ -17,7 +17,7 @@ public class ChaussetteDAO {
     public Chaussette ajouter(Chaussette chaussette) throws SQLException {
         String sql = "INSERT INTO chaussette (taille, couleur, tissu, prix) VALUES (?, ?, ?, ?)";
         try (Connection connection = dataSource.getConnection();
-             PreparedStatement prestatement = connection.prepareStatement(sql)) {
+             PreparedStatement prestatement = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             prestatement.setString(1, chaussette.getTaille());
             prestatement.setString(2, chaussette.getCouleur());
             prestatement.setString(3, chaussette.getTissu());
@@ -32,7 +32,7 @@ public class ChaussetteDAO {
     }
 
     public void modifier(Chaussette chaussette) throws SQLException {
-        String sql = "UPDATE chaussette SET prix = ? WHERE id = ?";
+        String sql = "UPDATE chaussette SET taille = ?, couleur = ?, tissu = ?, prix = ? WHERE id = ?";
         try (Connection connection = dataSource.getConnection();
              PreparedStatement prestatement = connection.prepareStatement(sql)) {
             prestatement.setString(1, chaussette.getTaille());

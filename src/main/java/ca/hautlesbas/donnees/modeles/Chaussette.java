@@ -28,38 +28,59 @@ public class Chaussette {
     }
 
     public int getId() {
+
         return id;
     }
     public void setId(int id) {
+
         this.id = id;
     }
 
     public String getTaille() {
+
         return taille;
     }
     public void setTaille(String taille) {
+
         this.taille = taille;
     }
 
     public String getCouleur() {
+
         return couleur;
     }
     public void setCouleur(String couleur) {
+
         this.couleur = couleur;
     }
 
     public String getTissu() {
+
         return tissu;
     }
     public void setTissu(String tissu) {
+
         this.tissu = tissu;
     }
 
     public double getPrix() {
+
         return prix;
     }
     public void setPrix(double prix) {
+
         this.prix = prix;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (!(o instanceof Chaussette autre)) {
+            return false;
+        }
+        return id == autre.id;
     }
 
     @Override
