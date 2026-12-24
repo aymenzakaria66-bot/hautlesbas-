@@ -25,6 +25,7 @@ public class ChaussetteDAO {
             prestatement.executeUpdate();
 
             ResultSet cles = prestatement.getGeneratedKeys();
+
             cles.next();
             chaussette.setId(cles.getInt(1));
             return chaussette;
